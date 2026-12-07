@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0e1512">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="أرخصها">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<title>أرخصها - مقارنة عروض السوبرماركت</title>
+<style>
+:root{--bg:#0e1512;--card:#16201b;--line:#25332b;--txt:#eef3ef;--mut:#9aaca2;--g:#3ddc84;--g2:#7ff0b0;--red:#ff6b5e;--gold:#f2c14e}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--txt);font-family:-apple-system,"SF Arabic","Segoe UI",Tahoma,Arial,sans-serif;-webkit-text-size-adjust:100%}
+#app{max-width:620px;margin:0 auto;padding:0 14px calc(env(safe-area-inset-bottom) + 84px)}
+.top{padding:calc(env(safe-area-inset-top) + 14px) 0 8px}
+.top h1{margin:0;font-size:22px;color:var(--g2)}
+.upd{display:flex;align-items:center;gap:8px;background:linear-gradient(160deg,#17301f,#12201a);border:1px solid #2b5a3a;border-radius:14px;padding:10px 12px;margin:8px 0 10px;font-size:14px}
+.upd b{color:var(--g2)}.upd small{color:var(--mut);display:block;font-size:12px;margin-top:2px}
+.stats{display:flex;gap:6px;overflow-x:auto;padding:2px 0 8px;scrollbar-width:none}.stats::-webkit-scrollbar{display:none}
+.stat{flex:none;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:7px 11px;font-size:12.5px;color:var(--mut)}.stat b{display:block;color:var(--txt);font-size:15px}
+input[type=search]{width:100%;background:var(--card);border:1px solid var(--line);color:var(--txt);border-radius:14px;padding:13px 14px;font-size:16px;outline:none;font-family:inherit}
+input[type=search]:focus{border-color:var(--g)}
+.chips{display:flex;gap:7px;overflow-x:auto;padding:10px 0 4px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1px solid var(--line);background:var(--card);color:var(--mut);border-radius:20px;padding:7px 13px;font-size:13.5px;font-family:inherit;cursor:pointer}
+.chip.on{background:var(--g);color:#06210f;border-color:var(--g);font-weight:700}
+.row2{display:flex;gap:8px;align-items:center;margin:6px 0 10px;font-size:13px;color:var(--mut)}
+select{background:var(--card);color:var(--txt);border:1px solid var(--line);border-radius:10px;padding:7px 9px;font-family:inherit;font-size:13.5px}
+.o{display:flex;gap:10px;align-items:stretch;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:9px;text-decoration:none;color:inherit}
+.o .nm{flex:1;min-width:0}.o .t{font-size:14.5px;line-height:1.55;font-weight:600;word-break:break-word}
+.o .m{font-size:12px;color:var(--mut);margin-top:4px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.st{display:inline-block;border-radius:7px;padding:1px 8px;font-size:11.5px;font-weight:700;color:#fff}
+.st.othaim{background:#d9262c}.st.panda{background:#e61e2a;background:#c4161c}.st.lulu{background:#0a7d3c}.st.carrefour{background:#1b4fa0}
+.pr{text-align:left;flex:none;direction:ltr;display:flex;flex-direction:column;justify-content:center;align-items:flex-end}
+.pr .n{font-size:21px;font-weight:800;color:var(--g2)}.pr .n small{font-size:12px;color:var(--mut);font-weight:400}
+.pr .w{font-size:12.5px;color:var(--mut);text-decoration:line-through}.pr .p{font-size:11.5px;background:var(--red);color:#fff;border-radius:6px;padding:0 6px;margin-top:3px;font-weight:700}
+.promo{color:var(--gold)}
+.g{background:var(--card);border:1px solid var(--line);border-radius:16px;margin-bottom:12px;overflow:hidden}
+.g h3{margin:0;padding:12px 14px;font-size:16px;background:#12201a;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:8px;align-items:center}
+.g h3 small{color:var(--mut);font-weight:400;font-size:12px}
+.g .gi{display:flex;gap:10px;align-items:center;padding:10px 14px;border-bottom:1px solid var(--line);font-size:13.5px}
+.g .gi:last-child{border-bottom:0}
+.g .gi.best{background:rgba(61,220,132,.09)}
+.g .gi .nm{flex:1;min-width:0;line-height:1.5}
+.g .gi .pr .n{font-size:18px}
+.best-tag{background:var(--g);color:#06210f;border-radius:6px;padding:1px 7px;font-size:11px;font-weight:800;margin-inline-start:6px}
+.save{padding:8px 14px;font-size:12.5px;color:var(--g2);background:#102017}
+.empty{text-align:center;color:var(--mut);padding:40px 10px;line-height:1.9}
+.note{font-size:12.5px;color:var(--mut);line-height:1.85;margin:10px 2px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}
+.card h3{margin:0 0 6px;color:var(--g2);font-size:15.5px}.card p,.card li{font-size:13.5px;line-height:1.9;color:#cfd9d2;margin:4px 0}
+.card a{color:var(--g2);word-break:break-all}
+nav{position:fixed;bottom:0;inset-inline:0;background:rgba(14,21,18,.96);backdrop-filter:blur(10px);border-top:1px solid var(--line);display:flex;padding:6px 8px calc(env(safe-area-inset-bottom) + 6px);z-index:5}
+nav button{flex:1;background:none;border:0;color:var(--mut);padding:6px 4px;font-family:inherit;font-size:12px;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer}
+nav button span{font-size:20px}nav button.on{color:var(--g2);font-weight:700}
+.more{width:100%;margin:6px 0 14px;padding:13px;background:var(--card);border:1px solid var(--line);color:var(--txt);border-radius:12px;font-family:inherit;font-size:14px}
+</style></head><body>
+<div id="app"></div>
+<nav id="nav"><button data-v="offers" class="on"><span>🏷️</span>العروض</button><button data-v="cmp"><span>⚖️</span>مقارنة</button><button data-v="about"><span>ℹ️</span>عن التطبيق</button></nav>
+<script src="app.js"></script>
+</body></html>
